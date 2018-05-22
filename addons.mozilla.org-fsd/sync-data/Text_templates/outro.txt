@@ -1,0 +1,5 @@
+# Release notes
+
+Please mention in your release notes for the upcomming version that
+your software now is properly licensed as free software.
+
