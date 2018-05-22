@@ -29,7 +29,7 @@ file per page. `export_json.py` exports the pages as a single JSON file. This
 JSON file can be converted to a directory of wiki pages using the
 `json_to_wiki.py` script.
 
-## Importing data
+## Importing data from debian
 
 Loading data from package files:
 
