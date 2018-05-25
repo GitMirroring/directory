@@ -7,7 +7,7 @@ the Free Software Directory entries
 (https://directory.fsf.org/wiki/Collection:IceCat), example
 https://addons.mozilla.org/en-US/firefox/addon/librejs/ with
 https://directory.fsf.org/wiki/LibreJS. For more about IceCat see the
-`About Icedove` section and read the `About WebExtensions` section to
+`About IceCat` section and read the `About WebExtensions` section to
 find out why legacy add-ons are excluded.
 
 Icedove add-ons is not synced yet because Thunderbird still hasn't
