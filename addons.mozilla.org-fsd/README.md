@@ -1,9 +1,10 @@
 #####################################################################
 About this project
 
-This project has been developed to syncronize free WebExtensions (WE)
-data from addons.mozilla.org entries to the Free Software Directory
-entries (https://directory.fsf.org/wiki/Collection:IceCat), example
+This project has been developed to syncronize addons.mozilla.org
+WebExtension entries that is compatible with IceCat (version 60+) to
+the Free Software Directory entries
+(https://directory.fsf.org/wiki/Collection:IceCat), example
 https://addons.mozilla.org/en-US/firefox/addon/librejs/ with
 https://directory.fsf.org/wiki/LibreJS. See `About WebExtensions` why
 legacy add-ons are excluded.
@@ -14,9 +15,9 @@ and decides what to do with add-ons distributed under a free
 license. A lot of developers have added a license on the
 addons.mozilla.org page for their add-on but are not aware of the
 common guidelines to make their programs fully free because Mozilla
-never informed them about it. Common issues: * COPYING or LICENSE file
-in the root directory for example.  * There are no (full) license
-notices in the non-trivial source files
+never informed them about it. Common issues:
+* COPYING or LICENSE file in the root directory for example.
+* There are no (full) license notices in the non-trivial source files
 
 Add-ons that doesn't have these issues will get generated XML files
 that can be synced to the Free Software Directory while add-ons that
@@ -57,4 +58,3 @@ synchronization on the latest Firefox ESR as the upstream supplier,
 with patches merged upstream whenever possible; although it should be
 noted that additional security updates are customized to IceCat
 occasionally.
-
