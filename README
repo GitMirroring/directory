@@ -32,7 +32,7 @@ to a directory of wiki pages using the `json_to_wiki.py` script.
 
 To import and export all packages, do
 
-./runall.sh
+./doall.sh
 
 ## Importing data from debian
 
