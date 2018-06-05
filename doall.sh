@@ -1,6 +1,7 @@
 #!/bin/bash
 
-set -e
+set -eE -o pipefail
+trap 'echo "$0:$LINENO:error: \"$BASH_COMMAND\" returned $?" >&2' ERR
 set -x
 
 rm distfiles output *.log *.h5 -rf
@@ -60,5 +61,3 @@ find output -type f -empty -delete
 echo no license: >> broken
 grep "Project license" output/* -c |grep :0|sed 's/:0//' >> broken
 grep "Project license" output/* -c |grep :0|sed 's/:0//'|xargs rm
-
-
