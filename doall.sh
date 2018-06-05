@@ -4,6 +4,9 @@ set -eE -o pipefail
 trap 'echo "$0:$LINENO:error: \"$BASH_COMMAND\" returned $?" >&2' ERR
 set -x
 
+x="$(readlink -f -- "$BASH_SOURCE")"; cd ${x%/*} # directory of this file
+
+
 rm distfiles output *.log *.h5 -rf
 mkdir distfiles
 
