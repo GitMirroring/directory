@@ -1,14 +1,15 @@
 
 ## Dependencies
 
- * pandas
+ * python-debian
+
+ * python-nose (to run test.py)
+     <https://nose.readthedocs.org/en/latest/>
+
+ * python-pandas
      <http://pandas.pydata.org/>
 
- * debian
-     <https://alioth.debian.org/projects/pkg-python-debian>
-
- * nose (to run test.py)
-     <https://nose.readthedocs.org/en/latest/>
+ * pv
 
 ## Overview
 
