@@ -1,6 +1,7 @@
 #!/bin/bash
 
 set -e
+set -x
 
 rm distfiles output *.log *.h5 -rf
 mkdir distfiles
@@ -26,7 +27,7 @@ wget -O - http://ftp.debian.org/debian/dists/stable/main/i18n/Translation-en.bz2
 pv distfiles/Translation-en | python load_descriptions.py
 
 if ! [ -d metadata.ftp-master.debian.org/changelogs ]; then
-rm downloadlist* -f
+  rm downloadlist* -f
   for PACKAGE in $PACKAGES; do
     LETTER=$(echo $PACKAGE |cut -c1)
     [ 1$(echo $PACKAGE |cut -c-3) = 1'lib' ] && LETTER=$(echo $PACKAGE |cut -c-4)
@@ -34,7 +35,7 @@ rm downloadlist* -f
     echo http://metadata.ftp-master.debian.org/changelogs/main/$LETTER/$PACKAGE/stable_changelog >> downloadlist
   done
 
-wget  -x --continue -i downloadlist
+  wget  -x --continue -i downloadlist
 
   for PACKAGE in $PACKAGES; do
     LETTER=$(echo $PACKAGE |cut -c1)
@@ -42,12 +43,12 @@ wget  -x --continue -i downloadlist
     [ -f metadata.ftp-master.debian.org/changelogs/main/$LETTER/$PACKAGE/stable_copyright ] || echo http://metadata.ftp-master.debian.org/changelogs/main/$LETTER/$PACKAGE/stable_$PACKAGE.copyright >> downloadlist404
   done
 
-wget -x --continue -i downloadlist404
+  wget -x --continue -i downloadlist404
 
 fi
 
-python load_copyright.py metadata.ftp-master.debian.org/changelogs/main/*/*/stable_copyright | tee cp_import.log
-python load_changelog.py metadata.ftp-master.debian.org/changelogs/main/*/*/stable_changelog | tee cl_import.log
+python load_copyright.py &> cp_import.log
+python load_changelog.py &> cl_import.log
 
 python export.py
 python export_json.py

@@ -6,6 +6,7 @@ import sys
 
 import debian.deb822
 import pandas as pd
+import subprocess
 
 #from IPython.core import ultratb
 #sys.excepthook = ultratb.FormattedTB(mode='Verbose',
@@ -114,12 +115,12 @@ def get_pkgname(path):
     else:
         return base
 
-def main(paths):
+def main():
     summaries = []
     files = []
     licenses = []
 
-    for path in paths:
+    for path in subprocess.check_output("find metadata.ftp-master.debian.org -name stable_copyright".split()).strip().split():
         pkgname = get_pkgname(path)
         print pkgname, path
         data = import_one(pkgname, file(path))
@@ -149,5 +150,4 @@ def main(paths):
     store.close()
 
 if __name__ == '__main__':
-    main(sys.argv[1:])
-
+    main()

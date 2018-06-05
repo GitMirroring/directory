@@ -6,6 +6,7 @@ import pandas as pd
 import os
 import sys
 from dateutil import parser
+import subprocess
 
 def import_one(pkgname, fh):
     try:
@@ -24,10 +25,9 @@ def get_pkgname(path):
     else:
         return base
 
-def main(paths):
+def main():
     versions = []
-
-    for path in paths:
+    for path in subprocess.check_output("find metadata.ftp-master.debian.org -name stable_changelog".split()).strip().split():
         pkgname = get_pkgname(path)
         print pkgname, path
         data = import_one(pkgname, file(path))
@@ -42,5 +42,4 @@ def main(paths):
     store.close()
 
 if __name__ == '__main__':
-    main(sys.argv[1:])
-
+    main()
