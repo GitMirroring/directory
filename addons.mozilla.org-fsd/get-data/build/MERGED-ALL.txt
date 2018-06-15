@@ -1,0 +1,7 @@
+11788139	1865	index.html?page=1&platform=linux&sort=users&type=extension&tag=firefox57.json	adblock-plus
+4802374	607454	index.html?page=1&platform=linux&sort=users&type=extension&tag=firefox57.json	ublock-origin
+3253791	3006	index.html?page=1&platform=linux&sort=users&type=extension&tag=firefox57.json	video-downloadhelper
+2404365	431482	index.html?page=1&platform=linux&sort=users&type=extension&tag=firefox57.json	easyscreenshot
+1595305	735601	index.html?page=1&platform=linux&sort=users&type=extension&tag=firefox57.json	cisco-webex-extension
+1497073	473816	index.html?page=1&platform=linux&sort=users&type=extension&tag=firefox57.json	avast-online-security
+1188587	9609	index.html?page=1&platform=linux&sort=users&type=extension&tag=firefox57.json	ghostery
