@@ -1,7 +1,7 @@
 #####################################################################
 About this project
 
-This project has been developed to syncronize addons.mozilla.org
+This project has been developed to syncronize addons.mozilla.org (AMO)
 WebExtension entries that is compatible with IceCat (version 60+) to
 the Free Software Directory entries
 (https://directory.fsf.org/wiki/Collection:IceCat), example
@@ -41,6 +41,19 @@ so called Collections from addons.mozilla.org (example,
 https://addons.mozilla.org/en-US/firefox/collections/DavidHedlund/)
 where they can be managed, or from a simple text document that lists
 the addons.mozilla.org URL's.
+
+#####################################################################
+About addons.mozilla.org
+
+Mozilla's description: "Addons.mozilla.org (AMO), is Mozilla's
+official site for discovering and installing add-ons for the Firefox
+browser. Add-ons help you modify and personalize your browsing
+experience by adding new features to Firefox, enhancing your
+interactions with Web content, and changing the way your browser
+looks.
+
+You can also use AMO to find add-ons for Mozilla Thunderbird and
+SeaMonkey." - https://addons.mozilla.org/en-US/about
 
 #####################################################################
 About WebExtensions
