@@ -1,3 +1,5 @@
+* Merged https://directory.fsf.org/wiki/Free_Software_Directory:IceCat_WebExtensions_(proposed)/About to the README
+
 The author of the package, licenseutils, has implemented an option per request that make it possible to use detect licenses, its evoked with:
 $ licensing detect *
 
