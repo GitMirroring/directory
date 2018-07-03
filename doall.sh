@@ -6,7 +6,7 @@ set -x
 x="$(readlink -f -- "$BASH_SOURCE")"; cd ${x%/*} # directory of this file
 
 
-rm distfiles output *.log *.h5 -rf metadata.ftp-master.debian.org
+rm -rf distfiles output *.log *.h5 metadata.ftp-master.debian.org
 mkdir distfiles
 
 wget -O - http://ftp.debian.org/debian/dists/stable/main/source/Sources.gz | gunzip >> distfiles/Sources
