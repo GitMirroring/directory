@@ -1,4 +1,0 @@
-latest_trisquel_icecat_version="$(wget -qO- "http://archive.trisquel.info/trisquel/pool/main/i/icecat/?C=N;O=D" | grep icecat_ | head -n 1 | sed "s|\"|\\n|g; s|-|\\n|g" | grep icecat_ | sed "s|icecat_||" | head -n 1)"
-firefox_compatibility="$latest_trisquel_icecat_version"
-minimum_average_daily_users="10000"
-
