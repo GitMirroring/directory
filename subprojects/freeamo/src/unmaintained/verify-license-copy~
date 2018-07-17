@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+
+cd build || exit
+rm -fr VERIFY-LICENSE-COPY.txt
+cd free_webextensions || exit
+
+
+
+# Begin template
+unset file
+while IFS= read -r table; do
+
+    verify_variables "$1"
+
+    if [ "$approved_program" = true ]; then
+        # End template
+
+        id=$(echo $table | awk '{print $2}');
+        file=$(echo $table | awk '{print $3}');
+        slug=$(echo $table | awk '{print $4}');
+        
+        echo "--------------------------
+$name ($id): $license";
+        unzip -l "addon-$id-latest.xpi" | awk '{ print $4 }' | grep "COPYING"
+        unzip -l "addon-$id-latest.xpi" | awk '{ print $4 }' | grep "COPYING.txt"
+        unzip -l "addon-$id-latest.xpi" | awk '{ print $4 }' | grep "COPYING.md"
+        unzip -l "addon-$id-latest.xpi" | awk '{ print $4 }' | grep "LICENSE"
+        unzip -l "addon-$id-latest.xpi" | awk '{ print $4 }' | grep "LICENSE.txt"
+        unzip -l "addon-$id-latest.xpi" | awk '{ print $4 }' | grep "LICENSE.md"
+        
+        # Begin template
+    fi
+
+    ((line++))
+    
+done < $run_path/build/MERGED-ALL-freedom_status.txt
+# End template

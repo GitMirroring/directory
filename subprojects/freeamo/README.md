@@ -55,6 +55,9 @@ looks.
 You can also use AMO to find add-ons for Mozilla Thunderbird and
 SeaMonkey." - https://addons.mozilla.org/en-US/about
 
+API documentation: 
+https://addons-server.readthedocs.io/en/latest/topics/api/addons.html
+
 #####################################################################
 About WebExtensions
 

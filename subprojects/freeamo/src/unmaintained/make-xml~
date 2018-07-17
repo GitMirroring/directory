@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+# Deprecated.
+
+
+        # XML pages look like this:
+        #...
+        #      <sha1>tlybh1k9mnxz92kccg46hqv9jvyrkp0</sha1>
+        #    </revision>
+        #  </page>
+        #</mediawiki>
+        #
+        # However. It's not possible to insert the checsum in <sha1> for the page since it will break the checksum itself.
+
+	# Get number of edits:
+	revid="$(wget -qO- "https://directory.fsf.org/w/api.php?action=query&list=recentchanges&rclimit=1&format=json" | jq .query.recentchanges[0].revid)";
+        xml_header="$(wget -qO- "https://directory.fsf.org/wiki/Special:Export/Main_Page" | head -n 42)";

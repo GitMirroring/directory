@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+
+cd build || exit
+rm -fr free_webextensions
+mkdir free_webextensions
+cd free_webextensions || exit
+
+
+
+# Begin template
+unset file
+while IFS= read -r table; do
+
+    verify_variables "$1"
+
+    if [ "$approved_program" = true ]; then
+
+        # End template
+
+        id=$(echo $table | awk '{print $2}');
+        file=$(echo $table | awk '{print $3}');
+        slug=$(echo $table | awk '{print $4}');
+
+        # Add-ons not avalible for GNU/Linux will be ignored (used to be very few dough).
+        wget -nc "https://addons.mozilla.org/firefox/downloads/latest/$slug/addon-$id-latest.xpi" || wget -nc "https://addons.mozilla.org/firefox/downloads/latest/$slug/platform:2/addon-$id-latest.xpi"
+        
+        
+
+        # Begin template
+    fi
+
+    ((line++))
+    
+done < $run_path/build/MERGED-ALL-freedom_status.txt
+# End template

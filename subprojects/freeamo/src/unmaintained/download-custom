@@ -1,14 +1,13 @@
 #!/usr/bin/env bash
-
-#    This file is part of license-reporter
+#    This file is part of FreeAMO
 #    Copyright (C) 2017 David Hedlund
 #
-#    license-reporter is free software: you can redistribute it and/or modify
+#    FreeAMO is free software: you can redistribute it and/or modify
 #    it under the terms of the GNU General Public License as published by
 #    the Free Software Foundation, either version 3 of the License, or
 #    (at your option) any later version.
 #
-#    license-reporter is distributed in the hope that it will be useful,
+#    FreeAMO is distributed in the hope that it will be useful,
 #    but WITHOUT ANY WARRANTY; without even the implied warranty of
 #    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 #    GNU General Public License for more details.
@@ -19,21 +18,21 @@
 cd build || exit
 mkdir json
 
-cp -a "$RUN_PATH/license-reporter-custom" custom_addons.txt
+cp -a "$run_path/FreeAMO-custom" custom_addons.txt
 
 # Sanitize a copy from empty lines, they use to occur at the end of the file
-sed -i '/^\s*$/d' license-reporter-custom
+sed -i '/^\s*$/d' FreeAMO-custom
 
 
 sed -i "s|https://addons.mozilla.org/en-US/firefox/addon/||g; s|/||" custom_addons.txt
 
 rm -fr \
-    custom_addons-json-source.txt \
-    custom_addons-average_daily_users.txt \
-    custom_addons-id.txt custom_addons-slug.txt \
-    custom_addons-merged.txt \
-    custom_addons-report-expired_links.txt \
-    custom_addons-merged-sorted.txt
+   custom_addons-json-source.txt \
+   custom_addons-average_daily_users.txt \
+   custom_addons-id.txt custom_addons-slug.txt \
+   custom_addons-merged.txt \
+   custom_addons-report-expired_links.txt \
+   custom_addons-merged-sorted.txt
 
 cd json || exit
 
@@ -55,7 +54,7 @@ while IFS= read -r slug; do
 
             if [ "$(jq ".average_daily_users" "$id.json")" -gt "$minimum_average_daily_users" ]; then
                 
-                echo -e "$(date +%Y-%m-%d" "%H:%M)\tCustom list\tAlready in the main repository\thttps://addons.mozilla.org/en-US/firefox/addon/$slug/" >> "$RUN_PATH/license-reporter-log"
+                echo -e "$(date +%Y-%m-%d" "%H:%M)\tCustom list\tAlready in the main repository\thttps://addons.mozilla.org/en-US/firefox/addon/$slug/" >> "$run_path/FreeAMO-log"
 
             else
 
@@ -73,7 +72,7 @@ while IFS= read -r slug; do
 
         else
             
-            echo -e "$(date +%Y-%m-%d" "%H:%M)\tCustom list\tLink rot\t\t\thttps://addons.mozilla.org/en-US/firefox/addon/$slug/" >> "$RUN_PATH/license-reporter-log"
+            echo -e "$(date +%Y-%m-%d" "%H:%M)\tCustom list\tLink rot\t\t\thttps://addons.mozilla.org/en-US/firefox/addon/$slug/" >> "$run_path/FreeAMO-log"
 
         fi
 
