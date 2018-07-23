@@ -31,9 +31,20 @@ if [ "$minimum_average_daily_users" == "100000" ]; then
 fi
 
 
-pv__size=$(find . -not -name . | wc -l)
+if [ "$debug" = true ]; then
+    
+    pv__size=$(find . -not -name . | head -n 3 | wc -l)
+    
+else
+    
+    pv__size=$(find . -not -name . | wc -l)
+    
+fi
+
 output_file="$output_file_2";
 source "$run_path/src/main_functions"
+
+echo "Make $pv__size .wiki pages"
 
 while IFS= read -r table; do
 
