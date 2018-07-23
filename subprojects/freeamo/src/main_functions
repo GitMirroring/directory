@@ -203,6 +203,10 @@ function pv__progress {
 
        (pv --progress --line-mode --size "$pv__size" --timer) > /dev/null
 
+    else
+
+        tee
+       
     fi
        
 }
