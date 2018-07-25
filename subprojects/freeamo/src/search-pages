@@ -56,6 +56,7 @@ function search-pages--download() {
         
         pv__discard=true;
         echo "Cannot show a progress counter since minimum_average_daily_users is set to more than 0 in freeamo.conf."
+        extra_text="max"
         
     else
 
@@ -75,7 +76,7 @@ function search-pages--download() {
         if ( [ "$debug" = true ] && [ "$page" -le "3" ] || [ "$debug" = false ] ) && ( [ "$average_daily_users" -ge "$minimum_average_daily_users" ] ); then
 
             source "$run_path/src/main_functions"
-            echo "Downloading search page: $page of $page_count"
+            echo "Downloading search page: $page of $extra_text $page_count"
             wget_page
 
         else

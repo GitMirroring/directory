@@ -62,9 +62,22 @@ function line_status {
 # Begin locale code
 
 function locale_description {
+
+echo "####################"
     
     tmp__enUS=$(jq ".results[$entry].$locale_description" "$file" | sed "s|-||;" | jq .enUS | sed "s|^\"||; s|\"$||;" )
     tmp__enGB=$(jq ".results[$entry].$locale_description" "$file" | sed "s|-||;" | jq .enGB | sed "s|^\"||; s|\"$||;" )
+    
+    tmp=$(jq ".results[$entry].$locale_description[]" "$file" | head -n 1 | sed "s|^\"||; s|\"$||;"); # Use the first avalible if English is not avaliable
+
+# David will work on this later
+# if [ "$tmp" == "" ]; then
+#
+#        # Some entries doesn't provide any `description` field but only a `summary` field.
+#        tmp=$(jq ".results[$entry].summary[]" "$file" | head -n 1 | sed "s|-||;");
+#
+#fi
+    
     if [ "$tmp__enUS" != "null" ]; then
 
         if [ "$locale_description" == "name" ]; then
@@ -98,10 +111,8 @@ function locale_description {
             
         fi
         
-    else
+    elif [ "$tmp" != "null" ]; then
 
-        tmp=$(jq ".results[$entry].$locale_description[]" "$file" | sed "s|-||;" | jq . | sed "s|^\"||; s|\"$||;"); # Use the first avalible summary if English is not avaliable
-        
         if [ "$locale_description" == "name" ]; then
             
             name="$tmp";
@@ -115,9 +126,11 @@ function locale_description {
             description="$tmp";
             
         fi
-
         
     fi
+
+echo "$name
+.results[$entry].$locale_description[] $file"
     
 }
 
