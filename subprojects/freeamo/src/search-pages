@@ -88,7 +88,7 @@ function search-pages--download() {
 
         if [ ! "$pv__discard" = true ]; then
 
-            echo "foo" # Must be here to work with pv
+            if ! $debug; then echo "foo"; fi # for pv
 
         fi
 
@@ -130,10 +130,8 @@ function search-pages--filter() {
 
         done
 
-        echo "$filename"
+        if ! $debug; then echo "foo"; fi # for pv
 
-
-        echo "foo" # Must be here to work with pv
     done | pv__progress
 
 }
