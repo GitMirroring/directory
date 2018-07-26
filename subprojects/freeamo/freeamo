@@ -15,6 +15,7 @@
 #    You should have received a copy of the GNU General Public License
 #    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
+
 scriptsrc=$(readlink -f -- "${BASH_SOURCE[0]}")
 run_path=$(dirname "${scriptsrc}" || echo .)
 filename=$(basename "$0");
@@ -24,6 +25,13 @@ source "$run_path/freeamo.conf"
 
 
 source "$run_path/src/err"
+
+# if you don't have this locale, add this to /etc/locale.gen:
+# sv_SE.UTF-8 UTF-8
+# then run sudo locale-gen
+# then open a new terminal.
+export LC_NUMERIC=sv_SE.UTF-8
+
 
 output_file_1="$run_path/build/index-search-pages.txt";
 output_file_2="$run_path/build/index-search-pages--free-licenses.txt"

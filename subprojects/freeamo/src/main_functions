@@ -69,7 +69,7 @@ echo "####################"
     tmp__enGB=$(jq ".results[$entry].$locale_description" "$file" | sed "s|-||;" | jq -r .enGB  )
 
     # Use the first avalible if English is not avaliable
-    tmp=$(jq -r ".results[$entry].$locale_description[]" "$file" | head -n 1)
+    tmp=$(jq -r ".results[$entry].$locale_description[]" "$file" | head -n 1) || [[ $? == 141 ]] # jq causes superfluous 141
 
 # David will work on this later
 # if [ "$tmp" == "" ]; then

@@ -115,7 +115,7 @@ while IFS= read -r table; do
 
 
 
-        github_true=$(echo "$homepage_url" | grep "github.com");
+        github_true=$(echo "$homepage_url" | grep "github.com") ||: # ok if grep fails
 
         if [[ $github_true != "" ]]; then
 
@@ -213,7 +213,7 @@ at https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/
         
     fi
 
-    echo "foo" # Must be here to work with pv
+    if ! $debug; then echo "foo"; fi # for pv
 done < "$output_file_2" # | pv__progress
 # End template
 
