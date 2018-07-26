@@ -23,7 +23,7 @@ source "$run_path/src/main_functions"
 source "$run_path/freeamo.conf"
 
 
-#source "$run_path/src/err"
+source "$run_path/src/err"
 
 output_file_1="$run_path/build/index-search-pages.txt";
 output_file_2="$run_path/build/index-search-pages--free-licenses.txt"
@@ -36,8 +36,8 @@ if [ "$1" == "--debug" ] || [ "$2" == "--debug" ]; then
     
 else
     
-    debug=false;
-    unset debug_arg;
+    debug=false
+    unset debug_arg
 
 fi
 
@@ -55,31 +55,32 @@ if [ ! -f /usr/bin/wget ]; then echo "/usr/bin/wget not found!"; exit=true; fi
 
 if [[ $exit == true ]]; then exit 1; fi
 
+
 case "$1" in
 
     ""|--debug|--normal-mode)
 
-        freeamo_command="$0  --conf-note $debug_arg :"
+        freeamo_command="$0  --conf-note $debug_arg"
         echo "$freeamo_command"; $freeamo_command
         
-        freeamo_command="$0  --remove-build $debug_arg :"
+        freeamo_command="$0  --remove-build $debug_arg"
         echo "$freeamo_command"; $freeamo_command
 
-        freeamo_command="$0  --conf-copy $debug_arg :"
+        freeamo_command="$0  --conf-copy $debug_arg"
         echo "$freeamo_command"; $freeamo_command
         
-        freeamo_command="$0  --search-pages $debug_arg :"
+        freeamo_command="$0  --search-pages $debug_arg"
         echo "$freeamo_command"; $freeamo_command
 
-        freeamo_command="$0  --get-licenses $debug_arg :"
+        freeamo_command="$0  --get-licenses $debug_arg"
         echo "$freeamo_command"; $freeamo_command
 
-        freeamo_command="$0  --get-add-ons $debug_arg :"
+        freeamo_command="$0  --get-add-ons $debug_arg"
         echo "$freeamo_command"; $freeamo_command
         
         if [ ! "$1" == "--normal-mode" ]; then
             
-            freeamo_command="$0  --make-directory.fsf.org-wiki $debug_arg :"
+            freeamo_command="$0  --make-directory.fsf.org-wiki $debug_arg"
             echo "$freeamo_command"; $freeamo_command
             
         fi

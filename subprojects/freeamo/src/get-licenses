@@ -40,7 +40,8 @@ function get-licenses--download {
 
     echo "Download $pv__size current_versions files that contain license information."
             
-    
+
+    line=0
     while IFS= read -r table; do
 
         ((++line))

@@ -36,8 +36,6 @@ function get-add-ons--download {
     
     while IFS= read -r table; do
 
-        ((line++))
-
         file=$(echo "$table" | awk '{print $1}');
         entry=$(echo "$table" | awk '{print $2}');
 
@@ -75,8 +73,6 @@ function get-add-ons--filter {
     echo "Filter $pv__size add-ons "
     
     while IFS= read -r table; do
-
-        ((line++))
 
         file=$(echo "$table" | awk '{print $1}');
         entry=$(echo "$table" | awk '{print $2}');
