@@ -101,7 +101,7 @@ function get-licenses--filter {
             amo_variables
             amo_variables__licenses
 
-            #            license="$(jq ".license.name" "$run_path/build/json/current_versions/$current_version__id.json" | sed "s|en-US|enUS|;" | jq .enUS | sed "s|^\"||; s|\"$||;")"
+            #            license="$(jq ".license.name" "$run_path/build/json/current_versions/$current_version__id.json" | sed "s|en-US|enUS|;" | jq -r .enUS )"
             
             #            echo "$run_path/build/json/current_versions/$(jq ".results[$entry].current_version.id" "$file")"
             
