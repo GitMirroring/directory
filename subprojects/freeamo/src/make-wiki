@@ -73,9 +73,9 @@ while IFS= read -r table; do
 
         source "$run_path/src/main_functions"
         locale_description="summary"
-        locale_description
+        do-locale
         locale_description="description"
-        locale_description
+        do-locale
         short_description=$(echo "$summary" | format_description)
         full_description=$(echo "$description" | format_description)
         

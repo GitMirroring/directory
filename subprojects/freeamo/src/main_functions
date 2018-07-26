@@ -61,7 +61,7 @@ function line_status {
 
 # Begin locale code
 
-function locale_description {
+function do-locale {
 
 echo "####################"
     
