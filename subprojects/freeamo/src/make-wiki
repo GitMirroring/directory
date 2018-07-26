@@ -46,6 +46,7 @@ source "$run_path/src/main_functions"
 
 echo "Generate $pv__size .wiki pages."
 
+line=0
 while IFS= read -r table; do
 
     ((++line))
