@@ -146,7 +146,7 @@ function amo_variables() {
 
     source "$run_path/src/main_functions"
     locale_description="name"
-    locale_description
+    do-locale
 
     if jq .results[$entry].current_version.files[0].permissions "$file" | grep -q "nativeMessaging"; then
 
