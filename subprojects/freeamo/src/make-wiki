@@ -212,7 +212,7 @@ at https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/
     fi
 
     if ! $debug; then echo "foo"; fi # for pv
-done < "$output_file_2" | pv__progress
+done < "$output_file_2" #| pv__progress
 
 if [ "$minimum_average_daily_users" == "100000" ]; then
 

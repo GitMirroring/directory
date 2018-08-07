@@ -67,17 +67,9 @@ function do-locale {
     
     tmp__en_US=$(jq ".results[$entry].$locale_description" "$file" | sed "s|en-US|en_US|" | jq -r .en_US  )
     tmp__en_GB=$(jq ".results[$entry].$locale_description" "$file" | sed "s|en-GB|en_GB|" | jq -r .en_GB  )
-
-
     # Use the first avalible if English is not avaliable
-    # Circumvent `head -n 1` error `returned 141`
-    echo ".results[$entry].$locale_description[]" "$file"
-    if ( jq -r ".results[$entry].$locale_description[]" "$file" | head -n 1 || [[ $? == 141 ]] ) | grep -q "Cannot iterate over null"; then
-        
-        tmp=$(jq -r ".results[$entry].$locale_description[]" "$file" | head -n 1) || [[ $? == 141 ]]
-        
-    fi
-    
+    tmp=$(jq -r ".results[$entry] | select(.$locale_description != null) | .$locale_description" "$file" | head -n 1) || [[ $? == 141 ]] # Avoid `head -n 1` error `returned 141`
+
     
     if [ "$tmp__en_US" != "null" ]; then
 
