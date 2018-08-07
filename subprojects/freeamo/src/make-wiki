@@ -196,7 +196,7 @@ at https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/
 
         if [ "$minimum_average_daily_users" == "100000" ]; then
             
-        echo "|-
+            echo "|-
 | [[$slug|$name]]
 | $short_description
 | [[License:$license__fsd_short_name|$license__fsd_short_name]]
