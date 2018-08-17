@@ -6,3 +6,5 @@ pkg.h5
 metadata.ftp-master.debian.org/
 output/
 subprojects/freeamo/build/
+subprojects/spdx/build/
+
