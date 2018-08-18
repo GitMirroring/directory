@@ -18,7 +18,7 @@ scriptsrc=$(readlink -f -- "${BASH_SOURCE[0]}")
 run_path=$(dirname "${scriptsrc}" || echo .)
 filename=$(basename "$0");
 
-#source "$run_path/err"
+source "$run_path/err"
 
 rm -fr "$run_path/build"
 mkdir -p build/json/licenses build/wiki
