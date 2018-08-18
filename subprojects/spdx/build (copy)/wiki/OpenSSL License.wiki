@@ -1,3 +1,0 @@
-#REDIRECT [[License:OpenSSL]]
-
-[[Category:Free license full name]]

@@ -1,3 +1,0 @@
-#REDIRECT [[License:Nunit]]
-
-[[Category:Free license full name]]

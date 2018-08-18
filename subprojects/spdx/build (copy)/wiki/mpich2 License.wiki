@@ -1,3 +1,0 @@
-#REDIRECT [[License:mpich2]]
-
-[[Category:Free license full name]]

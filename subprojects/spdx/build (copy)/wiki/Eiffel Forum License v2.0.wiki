@@ -1,3 +1,0 @@
-#REDIRECT [[License:EFL-2.0]]
-
-[[Category:Free license full name]]

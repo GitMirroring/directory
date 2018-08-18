@@ -1,3 +1,0 @@
-#REDIRECT [[License:wxWindows]]
-
-[[Category:Free license full name]]

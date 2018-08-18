@@ -1,3 +1,0 @@
-#REDIRECT [[License:BSD-2-Clause-FreeBSD]]
-
-[[Category:Free license full name]]

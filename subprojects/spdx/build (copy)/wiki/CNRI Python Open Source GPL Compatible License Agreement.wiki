@@ -1,3 +1,0 @@
-#REDIRECT [[License:CNRI-Python-GPL-Compatible]]
-
-[[Category:Free license full name]]

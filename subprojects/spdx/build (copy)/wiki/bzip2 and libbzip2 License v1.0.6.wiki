@@ -1,3 +1,0 @@
-#REDIRECT [[License:bzip2-1.0.6]]
-
-[[Category:Free license full name]]

@@ -1,3 +1,0 @@
-#REDIRECT [[License:CNRI-Jython]]
-
-[[Category:Free license full name]]

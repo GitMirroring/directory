@@ -1,3 +1,0 @@
-#REDIRECT [[License:libtiff]]
-
-[[Category:Free license full name]]
