@@ -1,0 +1,3 @@
+#REDIRECT [[License:PDDL-1.0]]
+
+[[Category:Free license full name]]
