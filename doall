@@ -66,8 +66,7 @@ for package in $packages; do
     [ -f metadata.ftp-master.debian.org/changelogs/main/$letter/$package/stable_copyright ] || echo http://metadata.ftp-master.debian.org/changelogs/main/$letter/$package/stable_$package.copyright >> downloadlist404
 done
 
-wget -v -x --continue -i downloadlist404
-
+wget -v -x --continue -i downloadlist404 ||: # all this to fail because this is an effort to workaround the bug above, but it is not perfect
 
 python load_copyright.py &> cp_import.log
 python load_changelog.py &> cl_import.log
