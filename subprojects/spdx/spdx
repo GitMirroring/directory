@@ -44,11 +44,14 @@ function build_wiki {
 }}
 
 [[Category:$freedom license]]
+[[Category:SPDX short identifier]]
 " > "$run_path/build/wiki/$(jq -r .licenses[$entry].licenseId licenses.json).wiki"
 
     echo "#REDIRECT [[License:$(jq -r .licenses[$entry].licenseId licenses.json)]]
 
-[[Category:$freedom license full name]]" > "$run_path/build/wiki/$redirect_full_name"
+[[Category:$freedom license full name]]
+[[Category:SPDX full name]]
+" > "$run_path/build/wiki/$redirect_full_name"
 
 }
 
