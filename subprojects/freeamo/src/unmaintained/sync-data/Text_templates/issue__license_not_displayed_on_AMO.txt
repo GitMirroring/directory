@@ -1,3 +1,0 @@
-## License not displayed on AMO
-addons.mozilla.org_ENTRY do not list "Released under".
-

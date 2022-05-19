@@ -1,8 +1,0 @@
-## No full copy of the license file included
-
-There are no full copy of the license file
-
-The root directory don't have a file called COPYING with a copy of the software license. A plain text version of LICENSE LICENSE_VERSION 
-can be found here: LICENSE_LINK
-
-

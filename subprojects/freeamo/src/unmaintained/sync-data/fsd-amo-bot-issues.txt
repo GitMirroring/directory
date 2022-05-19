@@ -1,5 +1,0 @@
-Search engines do not end with .xpi but with .xml
-
-Example for https://addons.mozilla.org/en-US/firefox/addon/metager-metasearch-en/
-
-https://addons.mozilla.org/firefox/downloads/latest/metager-metasearch-en/addon-794759-latest.xml
