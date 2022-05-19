@@ -5,7 +5,7 @@ synopsis: Free Software Directory import utility
 description: A command line utility to download, import and export debian
              packages for importing into the Free Software Directory
              <https://directory.fsf.org>.
-bug-reports: id@ycp.org
+bug-reports: id@ypei.org
 license: AGPL-3.0-or-later
 author:  Yuchen Pei
 maintainer:    Yuchen Pei <hi@ypei.me>
