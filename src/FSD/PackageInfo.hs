@@ -18,12 +18,11 @@ License along with fsd.  If not, see <https://www.gnu.org/licenses/>.
 
 -}
 
-{-# LANGUAGE ImportQualifiedPost #-}
 module FSD.PackageInfo where
 
 import Data.Generics
 import Data.Maybe
-import Data.Text qualified as T
+import qualified Data.Text as T
 import Data.Text (Text)
 import Data.Char
 import Data.Time

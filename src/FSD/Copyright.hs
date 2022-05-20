@@ -18,7 +18,6 @@ License along with fsd.  If not, see <https://www.gnu.org/licenses/>.
 
 -}
 
-{-# LANGUAGE ImportQualifiedPost #-}
 {-# LANGUAGE OverloadedStrings #-}
 
 module FSD.Copyright where
@@ -27,7 +26,7 @@ import FSD.Control
 import Data.Map hiding (filter)
 import Data.Maybe
 import Data.Text (Text)
-import Data.Text qualified as T
+import qualified Data.Text as T
 import Debian.Control
 import Text.Regex.TDFA
 import FSD.Types

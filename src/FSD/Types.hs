@@ -18,7 +18,6 @@ License along with fsd.  If not, see <https://www.gnu.org/licenses/>.
 
 -}
 
-{-# LANGUAGE ImportQualifiedPost #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE FlexibleInstances #-}
 
@@ -27,7 +26,7 @@ module FSD.Types where
 import Data.Maybe
 import Data.Time
 import Data.Text (Text)
-import Data.Text qualified as T
+import qualified Data.Text as T
 import Database.SQLite.Simple
 import Database.SQLite.Simple.FromField
 

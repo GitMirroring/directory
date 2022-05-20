@@ -18,7 +18,6 @@ License along with fsd.  If not, see <https://www.gnu.org/licenses/>.
 
 -}
 
-{-# LANGUAGE ImportQualifiedPost #-}
 {-# LANGUAGE OverloadedStrings #-}
 
 module FSD.Download where
@@ -28,7 +27,7 @@ import Control.Monad
 import Data.Function
 import Data.List
 import Data.Text (Text)
-import Data.Text qualified as T
+import qualified Data.Text as T
 import System.Exit
 import System.Process
 import System.Random
