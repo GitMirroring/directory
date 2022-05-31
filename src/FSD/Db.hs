@@ -18,7 +18,6 @@ License along with fsd.  If not, see <https://www.gnu.org/licenses/>.
 
 -}
 
-{-# LANGUAGE ImportQualifiedPost #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TypeOperators #-}
 
@@ -27,7 +26,7 @@ module FSD.Db where
 import Control.Monad
 import FSD.Copyright
 import Data.Text (Text)
-import Data.Text qualified as T
+import qualified Data.Text as T
 import Database.SQLite.Simple
 import FSD.Types
 

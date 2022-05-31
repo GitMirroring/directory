@@ -18,7 +18,6 @@ License along with fsd.  If not, see <https://www.gnu.org/licenses/>.
 
 -}
 
-{-# LANGUAGE ImportQualifiedPost #-}
 {-# LANGUAGE OverloadedStrings #-}
 
 module FSD.Control where
@@ -26,7 +25,7 @@ module FSD.Control where
 import Data.Either
 import Data.List.Extra
 import Data.Text (Text)
-import Data.Text qualified as T
+import qualified Data.Text as T
 import Debian.Control
 import Debug.Trace
 

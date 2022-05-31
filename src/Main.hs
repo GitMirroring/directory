@@ -19,7 +19,6 @@ License along with fsd.  If not, see <https://www.gnu.org/licenses/>.
 -}
 
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ImportQualifiedPost #-}
 {-# LANGUAGE TypeOperators #-}
 
 import System.Process hiding (runCommand)
@@ -32,7 +31,7 @@ import Control.Exception
 import Control.Monad
 import FSD.Copyright
 import Data.Text (Text)
-import Data.Text qualified as T
+import qualified Data.Text as T
 import Data.Maybe
 import Database.SQLite.Simple
 import FSD.Db

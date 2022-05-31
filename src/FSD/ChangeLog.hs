@@ -18,12 +18,11 @@ License along with fsd.  If not, see <https://www.gnu.org/licenses/>.
 
 -}
 
-{-# LANGUAGE ImportQualifiedPost #-}
 module FSD.ChangeLog where
 
 import Data.Generics
 import Data.Time
-import Data.Text qualified as T
+import qualified Data.Text as T
 import Debian.Changes
 import Debian.Version
 import Text.Regex.TDFA
