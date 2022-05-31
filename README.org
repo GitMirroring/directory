@@ -100,3 +100,8 @@ Available commands:
   export                   Export packages to .wiki files.
   list                     List imported packages
 #+end_example
+
+* Contact and copyright
+- For any issues email <mailto:id@ypei.org>.
+- Copyright (C) 2022 Yuchen Pei.
+- Licensed under AGPLv3+.
