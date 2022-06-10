@@ -7,52 +7,49 @@ description: A command line utility to download, import and export debian
              <https://directory.fsf.org>.
 bug-reports: id@ypei.org
 license: AGPL-3.0-or-later
+license-file: COPYING.agpl3
 author:  Yuchen Pei
 maintainer:    Yuchen Pei <hi@ypei.me>
 copyright: 2022 Yuchen Pei
--- category:
--- extra-source-files:
+build-type: Simple
+
+library
+    hs-source-dirs:  src
+    default-language: Haskell2010
+    exposed-modules:
+          FSD.ChangeLog
+        , FSD.Control
+        , FSD.Copyright
+        , FSD.Db
+        , FSD.Download
+        , FSD.Package
+        , FSD.PackageInfo
+        , FSD.Source
+        , FSD.Translation
+        , FSD.Types
+        , FSD.Wiki
+    build-depends:
+      base, extra, text, debian, sqlite-simple, syb, time,
+      containers, regex-tdfa, pretty-show, process, random, filepath
 
 executable fsd
     main-is:          Main.hs
 
-    -- Modules included in this executable, other than Main.
     other-modules:
-        FSD.ChangeLog
-        FSD.Control
-        FSD.Copyright
-        FSD.Db
-        FSD.Download
-        FSD.Package
-        FSD.PackageInfo
-        FSD.Source
-        FSD.Translation
-        FSD.Types
-        FSD.Wiki
+          FSD.ChangeLog
+        , FSD.Control
+        , FSD.Copyright
+        , FSD.Db
+        , FSD.Download
+        , FSD.Package
+        , FSD.PackageInfo
+        , FSD.Source
+        , FSD.Translation
+        , FSD.Types
+        , FSD.Wiki
 
-    -- LANGUAGE extensions used by modules in this package.
-    -- other-extensions: ImportQualifiedPost
     build-depends:
       base, optparse-applicative, extra, text, debian, sqlite-simple, syb, time,
       containers, regex-tdfa, pretty-show, process, random, filepath
     hs-source-dirs:   src
-    default-language: Haskell2010
-
-library
-    hs-source-dirs:  src
-    exposed-modules:
-        FSD.ChangeLog
-        FSD.Control
-        FSD.Copyright
-        FSD.Db
-        FSD.Download
-        FSD.Package
-        FSD.PackageInfo
-        FSD.Source
-        FSD.Translation
-        FSD.Types
-        FSD.Wiki
-    build-depends:
-      base, extra, text, debian, sqlite-simple, syb, time,
-      containers, regex-tdfa, pretty-show, process, random, filepath
-        
+    default-language: Haskell2010      
