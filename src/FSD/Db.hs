@@ -23,12 +23,12 @@ License along with fsd.  If not, see <https://www.gnu.org/licenses/>.
 
 module FSD.Db where
 
-import Control.Monad
-import FSD.Copyright
-import Data.Text (Text)
-import qualified Data.Text as T
-import Database.SQLite.Simple
-import FSD.Types
+import           Control.Monad
+import           Data.Text                      ( Text )
+import qualified Data.Text                     as T
+import           Database.SQLite.Simple
+import           FSD.Copyright
+import           FSD.Types
 
 newtype FsDb = FsDb {getConn :: Connection}
 
@@ -125,11 +125,12 @@ insertLicense (FsDb conn) package idx (LicenseInfo copyright license note) =
     (package, idx, copyright, license, note)
 
 -- queries
-getDbAll :: FsDb -> IO [Source :. Package :. Translation :. FSDChangeLogEntry :. Upstream]
-getDbAll (FsDb conn) =
-  query_
-    conn
-    "SELECT sources.*,packages.*,translation.*,changelog.*,upstream.* \
+getDbAll
+  :: FsDb
+  -> IO [Source :. Package :. Translation :. FSDChangeLogEntry :. Upstream]
+getDbAll (FsDb conn) = query_
+  conn
+  "SELECT sources.*,packages.*,translation.*,changelog.*,upstream.* \
     \FROM sources JOIN packages USING (package,version)\
     \             JOIN changelog USING (package,version)\
     \             JOIN translation USING (package)\
@@ -138,8 +139,9 @@ getDbAll (FsDb conn) =
 
 getDbPkgNames :: FsDb -> IO [Text]
 getDbPkgNames (FsDb conn) = do
-  rows <- query_ conn
-          "SELECT DISTINCT package\
+  rows <- query_
+    conn
+    "SELECT DISTINCT package\
           \ FROM sources JOIN packages USING (package,version)\
           \              JOIN changelog USING (package,version)\
           \              JOIN translation USING (package)\
@@ -148,63 +150,76 @@ getDbPkgNames (FsDb conn) = do
           \"
   return $ fromOnly <$> rows
 
-getDbAllTypes :: Text -> FsDb -> IO (Maybe (Source :. Package :. Translation :. FSDChangeLogEntry :. Upstream))
+getDbAllTypes
+  :: Text
+  -> FsDb
+  -> IO
+       ( Maybe
+           ( Source :. Package :. Translation :. FSDChangeLogEntry :. Upstream
+           )
+       )
 getDbAllTypes pkgName (FsDb conn) = do
   results <- query
-             conn
-             "SELECT sources.*,packages.*,translation.*,changelog.*,upstream.* \
+    conn
+    "SELECT sources.*,packages.*,translation.*,changelog.*,upstream.* \
              \FROM sources JOIN packages USING (package,version)\
              \             JOIN changelog USING (package,version)\
              \             JOIN translation USING (package)\
              \             JOIN upstream USING (package) \
              \WHERE package = ?\
-             \" (Only pkgName)
+             \"
+    (Only pkgName)
   return $ case results of
-    [source] -> Just source
+    [source]  -> Just source
     otherwise -> Nothing
 
 getDbSource :: Text -> FsDb -> IO (Maybe Source)
 getDbSource pkgName (FsDb conn) = do
   results <- query conn "SELECT * FROM sources WHERE package = ?" (Only pkgName)
   return $ case results of
-    [source] -> Just source
+    [source]  -> Just source
     otherwise -> Nothing
 
 getDbPackage :: Text -> FsDb -> IO (Maybe Package)
 getDbPackage pkgName (FsDb conn) = do
-  results <- query conn "SELECT * FROM packages WHERE package = ?" (Only pkgName)
+  results <- query conn
+                   "SELECT * FROM packages WHERE package = ?"
+                   (Only pkgName)
   return $ case results of
     [package] -> Just package
     otherwise -> Nothing
 
 getDbTranslation :: Text -> FsDb -> IO (Maybe Translation)
 getDbTranslation pkgName (FsDb conn) = do
-  results <- query conn "SELECT * FROM translation WHERE package = ?" (Only pkgName)
+  results <- query conn
+                   "SELECT * FROM translation WHERE package = ?"
+                   (Only pkgName)
   return $ case results of
     [translation] -> Just translation
-    otherwise -> Nothing
+    otherwise     -> Nothing
 
 getDbFSDChangeLogEntry :: Text -> FsDb -> IO (Maybe FSDChangeLogEntry)
 getDbFSDChangeLogEntry pkgName (FsDb conn) = do
-  results <- query conn "SELECT * FROM changelog WHERE package = ?" (Only pkgName)
+  results <- query conn
+                   "SELECT * FROM changelog WHERE package = ?"
+                   (Only pkgName)
   return $ case results of
-    [entry] -> Just entry
+    [entry]   -> Just entry
     otherwise -> Nothing
 
 getDbUpstream :: Text -> FsDb -> IO (Maybe Upstream)
 getDbUpstream pkgName (FsDb conn) = do
-  results <- query conn "SELECT * FROM upstream WHERE package = ?" (Only pkgName)
+  results <- query conn
+                   "SELECT * FROM upstream WHERE package = ?"
+                   (Only pkgName)
   return $ case results of
     [upstream] -> Just upstream
-    otherwise -> Nothing
+    otherwise  -> Nothing
 
 getDbCopyright :: Text -> FsDb -> IO (Maybe Copyright)
 getDbCopyright pkgName (FsDb conn) = do
   results <-
-    query
-      conn
-      "SELECT copyright,license,note FROM copyright WHERE package = ?"
-      (Only pkgName) ::
-      IO [LicenseInfo]
-  return $
-    if (null results) then Nothing else Just $ Copyright pkgName results
+    query conn
+          "SELECT copyright,license,note FROM copyright WHERE package = ?"
+          (Only pkgName) :: IO [LicenseInfo]
+  return $ if (null results) then Nothing else Just $ Copyright pkgName results

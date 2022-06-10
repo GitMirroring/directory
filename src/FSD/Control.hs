@@ -22,12 +22,12 @@ License along with fsd.  If not, see <https://www.gnu.org/licenses/>.
 
 module FSD.Control where
 
-import Data.Either
-import Data.List.Extra
-import Data.Text (Text)
-import qualified Data.Text as T
-import Debian.Control
-import Debug.Trace
+import           Data.Either
+import           Data.List.Extra
+import           Data.Text                      ( Text )
+import qualified Data.Text                     as T
+import           Debian.Control
+import           Debug.Trace
 
 -- import Text.Regex.TDFA
 
@@ -36,8 +36,7 @@ import Debug.Trace
 -- https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 
 readControl :: String -> Control
-readControl =
-  fromRight (Control []) . parseControl ""
+readControl = fromRight (Control []) . parseControl ""
 
 -- stripControl . fromRight (Control []) . parseControl ""
 
@@ -52,8 +51,7 @@ foldedFV = undefined
 -- may erroneously remove first char of first line (we'll see)
 multilineFV :: String -> Text
 multilineFV raw =
-  let (first, rest) = fSynFV raw
-   in T.strip $ T.concat [first, "\n", rest]
+  let (first, rest) = fSynFV raw in T.strip $ T.concat [first, "\n", rest]
 
 -- whitespace separated list
 wsListFV :: String -> [Text]
@@ -66,18 +64,18 @@ lbListFV = fmap T.strip . T.splitOn "\n" . T.pack
 -- formatted text with synopsis
 fSynFV :: String -> (Text, Text)
 fSynFV raw =
-  let (synopsis, longRaw) = breakOn "\n" $ raw
-      paras =
-        if null longRaw
-          then []
-          else T.splitOn "\n .\n" $ T.pack $ tail longRaw
-      full =
-        T.intercalate "\n\n" $
-          (T.intercalate "\n" . fmap T.tail . T.lines) <$> paras
-   in (T.pack synopsis, full)
+  let
+    (synopsis, longRaw) = breakOn "\n" $ raw
+    paras =
+      if null longRaw then [] else T.splitOn "\n .\n" $ T.pack $ tail longRaw
+    full =
+      T.intercalate "\n\n"
+        $   (T.intercalate "\n" . fmap T.tail . T.lines)
+        <$> paras
+  in
+    (T.pack synopsis, full)
 
 firstFieldName :: Paragraph -> Maybe String
 firstFieldName (Paragraph []) = Nothing
-firstFieldName (Paragraph (Comment _ : xs)) =
-  firstFieldName (Paragraph xs)
+firstFieldName (Paragraph (Comment _ : xs)) = firstFieldName (Paragraph xs)
 firstFieldName (Paragraph (Field (name, _) : _)) = Just name

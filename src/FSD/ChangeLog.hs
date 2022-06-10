@@ -20,40 +20,37 @@ License along with fsd.  If not, see <https://www.gnu.org/licenses/>.
 
 module FSD.ChangeLog where
 
-import Data.Generics
-import Data.Time
-import qualified Data.Text as T
-import Debian.Changes
-import Debian.Version
-import Text.Regex.TDFA
-import FSD.Types
+import           Data.Generics
+import qualified Data.Text                     as T
+import           Data.Time
+import           Debian.Changes
+import           Debian.Version
+import           FSD.Types
+import           Text.Regex.TDFA
 
 readChangeLog :: String -> Maybe ChangeLogEntry
 readChangeLog raw = case parseEntry raw of
-  Left _ -> Nothing
+  Left  _          -> Nothing
   Right (entry, _) -> Just entry
 
 -- Debian version is an abstract type with no constructor, hence the ugly hack.
 getVersion :: DebianVersion -> Maybe String
 getVersion v =
   let match = show v =~ ("\".*\"" :: String)
-   in if null match then Nothing else Just $ init $ tail match
+  in  if null match then Nothing else Just $ init $ tail match
 
 convertChangeLogEntry :: ChangeLogEntry -> Maybe FSDChangeLogEntry
 convertChangeLogEntry entry = do
   version <- getVersion $ logVersion entry
-  time <- parseTime' $ logDate entry
-  return $
-    FSDChangeLogEntry
-      (T.pack $ logPackage entry)
-      (T.pack version)
-      (T.pack $ logWho entry)
-      time
-  where
-    parseTime' raw =
-      orElse
-        (parseTimeM False defaultTimeLocale "%a, %d %b %Y %T %Z" raw)
-        (parseTimeM False defaultTimeLocale "%a, %e %b %Y %T %Z" raw)
+  time    <- parseTime' $ logDate entry
+  return $ FSDChangeLogEntry (T.pack $ logPackage entry)
+                             (T.pack version)
+                             (T.pack $ logWho entry)
+                             time
+ where
+  parseTime' raw = orElse
+    (parseTimeM False defaultTimeLocale "%a, %d %b %Y %T %Z" raw)
+    (parseTimeM False defaultTimeLocale "%a, %e %b %Y %T %Z" raw)
 
 getChangeLogEntry :: String -> Maybe FSDChangeLogEntry
 getChangeLogEntry raw = readChangeLog raw >>= convertChangeLogEntry

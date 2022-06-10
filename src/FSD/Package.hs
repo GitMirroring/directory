@@ -22,19 +22,18 @@ License along with fsd.  If not, see <https://www.gnu.org/licenses/>.
 
 module FSD.Package where
 
-import Data.Generics
-import Data.Maybe
-import Data.Text (Text)
-import qualified Data.Text as T
-import Debian.Control
-import Text.Regex.TDFA
-import FSD.Types
+import           Data.Generics
+import           Data.Maybe
+import           Data.Text                      ( Text )
+import qualified Data.Text                     as T
+import           Debian.Control
+import           FSD.Types
+import           Text.Regex.TDFA
 
 getTags :: Paragraph -> [Text]
 getTags para = case fieldValue "Tag" para of
-  Nothing -> []
-  Just tags ->
-    (T.splitOn ", " . T.pack . concat . lines) tags
+  Nothing   -> []
+  Just tags -> (T.splitOn ", " . T.pack . concat . lines) tags
 
 {-package version should be from Source field overriding Version field:
 Package: pandoc
@@ -44,17 +43,17 @@ Version: 2.9.2.1-1+b1
 getPackage :: Paragraph -> Maybe Package
 getPackage para = do
   package <- T.pack <$> fieldValue "Package" para
-  let homepage = T.pack <$> fieldValue "Homepage" para
-  let tags = getTags para
+  let homepage   = T.pack <$> fieldValue "Homepage" para
+  let tags       = getTags para
   let srcVersion = extractSrcVersion =<< fieldValue "Source" para
   version <- T.pack <$> orElse srcVersion (fieldValue "Version" para)
   return $ Package package version homepage (Tags tags)
-  where
-    extractSrcVersion :: String -> Maybe String
-    extractSrcVersion source =
-      case source =~ (".*\\((.*)\\)$" :: String) :: [[String]] of
-        [[_, version]] -> Just version
-        _ -> Nothing
+ where
+  extractSrcVersion :: String -> Maybe String
+  extractSrcVersion source =
+    case source =~ (".*\\((.*)\\)$" :: String) :: [[String]] of
+      [[_, version]] -> Just version
+      _              -> Nothing
 
 getPackages :: Control -> [Package]
 getPackages = catMaybes . fmap getPackage . unControl

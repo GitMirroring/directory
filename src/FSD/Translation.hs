@@ -22,17 +22,17 @@ License along with fsd.  If not, see <https://www.gnu.org/licenses/>.
 
 module FSD.Translation where
 
-import FSD.Control
-import Data.List.Extra
-import Data.Maybe
-import Data.Text (Text)
-import qualified Data.Text as T
-import Debian.Control
-import FSD.Types
+import           Data.List.Extra
+import           Data.Maybe
+import           Data.Text                      ( Text )
+import qualified Data.Text                     as T
+import           Debian.Control
+import           FSD.Control
+import           FSD.Types
 
 getTranslation :: Paragraph -> Maybe Translation
 getTranslation para = do
-  package <- T.pack <$> fieldValue "Package" para
+  package               <- T.pack <$> fieldValue "Package" para
   (shortDesc, fullDesc) <- fSynFV <$> fieldValue "Description-en" para
   return $ Translation package shortDesc fullDesc
 

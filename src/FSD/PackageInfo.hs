@@ -20,50 +20,48 @@ License along with fsd.  If not, see <https://www.gnu.org/licenses/>.
 
 module FSD.PackageInfo where
 
-import Data.Generics
-import Data.Maybe
-import qualified Data.Text as T
-import Data.Text (Text)
-import Data.Char
-import Data.Time
-import FSD.Types
+import           Data.Char
+import           Data.Generics
+import           Data.Maybe
+import qualified Data.Text                     as T
+import           Data.Text                      ( Text )
+import           Data.Time
+import           FSD.Types
 
-makePackageInfo ::
-  Source ->
-  Package ->
-  Translation ->
-  FSDChangeLogEntry ->
-  Upstream ->
-  Copyright ->
-  IO (Maybe PackageInfo)
+makePackageInfo
+  :: Source
+  -> Package
+  -> Translation
+  -> FSDChangeLogEntry
+  -> Upstream
+  -> Copyright
+  -> IO (Maybe PackageInfo)
 makePackageInfo source package trans change upstream copyright =
   if or
-    [ sPackage source /= pPackage package,
-      sPackage source /= tPackage trans,
-      sPackage source /= clPackage change,
-      sPackage source /= uPackage upstream,
-      sPackage source /= crPackage copyright,
-      sVersion source /= pVersion package,
-      sVersion source /= clVersion change
-    ]
+       [ sPackage source /= pPackage package
+       , sPackage source /= tPackage trans
+       , sPackage source /= clPackage change
+       , sPackage source /= uPackage upstream
+       , sPackage source /= crPackage copyright
+       , sVersion source /= pVersion package
+       , sVersion source /= clVersion change
+       ]
     then return Nothing
     else do
       time <- getCurrentTime
-      return $
-        Just
-          PackageInfo
-            { piPackage = sPackage source,
-              piVersion = sVersion source,
-              piTimestamp = time,
-              piFile = sFile source,
-              piHomepage = orElse (sHomepage source) (pHomepage package),
-              piTags = unTags $ pTags package,
-              piShortDesc = tShortDesc trans,
-              piFullDesc = tFullDesc trans,
-              piUpstreamName = uName upstream,
-              piContacts = uContacts upstream,
-              piSources = unSources $ uSources upstream,
-              piLicenses = crLicenses copyright,
-              piCLAuthor = clAuthor change,
-              piCLTimestamp = clTimestamp change
-            }
+      return $ Just PackageInfo
+        { piPackage      = sPackage source
+        , piVersion      = sVersion source
+        , piTimestamp    = time
+        , piFile         = sFile source
+        , piHomepage     = orElse (sHomepage source) (pHomepage package)
+        , piTags         = unTags $ pTags package
+        , piShortDesc    = tShortDesc trans
+        , piFullDesc     = tFullDesc trans
+        , piUpstreamName = uName upstream
+        , piContacts     = uContacts upstream
+        , piSources      = unSources $ uSources upstream
+        , piLicenses     = crLicenses copyright
+        , piCLAuthor     = clAuthor change
+        , piCLTimestamp  = clTimestamp change
+        }

@@ -22,15 +22,15 @@ License along with fsd.  If not, see <https://www.gnu.org/licenses/>.
 
 module FSD.Download where
 
-import System.FilePath
-import Control.Monad
-import Data.Function
-import Data.List
-import Data.Text (Text)
-import qualified Data.Text as T
-import System.Exit
-import System.Process
-import System.Random
+import           Control.Monad
+import           Data.Function
+import           Data.List
+import           Data.Text                      ( Text )
+import qualified Data.Text                     as T
+import           System.Exit
+import           System.FilePath
+import           System.Process
+import           System.Random
 
 wgetCommand = "wget"
 
@@ -42,76 +42,101 @@ bunzip2Command = "bunzip2"
 
 wgetMetadataFlags = "-N -nv -x -c"
 
-sourcesUrl = "https://ftp.debian.org/debian/dists/stable/main/source/Sources.gz"
+sourcesUrl =
+  "https://ftp.debian.org/debian/dists/stable/main/source/Sources.gz"
 
-packagesUrl = "https://ftp.debian.org/debian/dists/stable/main/binary-amd64/Packages.gz"
+packagesUrl =
+  "https://ftp.debian.org/debian/dists/stable/main/binary-amd64/Packages.gz"
 
-translationUrl = "https://ftp.debian.org/debian/dists/stable/main/i18n/Translation-en.bz2"
+translationUrl =
+  "https://ftp.debian.org/debian/dists/stable/main/i18n/Translation-en.bz2"
 
 data MetadataType = MTChangelog | MTCopyright deriving Eq
 
 metadataUrlFile :: MetadataType -> Int -> String
 metadataUrlFile mtype i = toFilename mtype ++ "_urls_" ++ show i
-  where toFilename MTChangelog = "changelog"
-        toFilename MTCopyright = "copyright"
+ where
+  toFilename MTChangelog = "changelog"
+  toFilename MTCopyright = "copyright"
 
 wgetIndexFileCommand :: FilePath -> (String, String) -> String
 wgetIndexFileCommand outputDir (url, filename) =
-  wgetCommand ++ " " ++ wgetIndexFileFlags ++ " " ++ url ++ "|" ++ extractCommand ++ " >" ++ (outputDir </> filename) ++ " && echo Done: " ++ filename
-  where
-    extractCommand = if isSuffixOf ".gz" url then gunzipCommand else bunzip2Command
+  wgetCommand
+    ++ " "
+    ++ wgetIndexFileFlags
+    ++ " "
+    ++ url
+    ++ "|"
+    ++ extractCommand
+    ++ " >"
+    ++ (outputDir </> filename)
+    ++ " && echo Done: "
+    ++ filename
+ where
+  extractCommand =
+    if isSuffixOf ".gz" url then gunzipCommand else bunzip2Command
 
 downloadSources :: FilePath -> IO ExitCode
 downloadSources outputDir =
-  waitForProcess =<<
-  (runCommand $ wgetIndexFileCommand outputDir (sourcesUrl, "Sources"))
+  waitForProcess
+    =<< (runCommand $ wgetIndexFileCommand outputDir (sourcesUrl, "Sources"))
 
 downloadPackages :: FilePath -> IO ExitCode
 downloadPackages outputDir =
-  waitForProcess =<<
-  (runCommand $ wgetIndexFileCommand outputDir (packagesUrl, "Packages"))
+  waitForProcess
+    =<< (runCommand $ wgetIndexFileCommand outputDir (packagesUrl, "Packages"))
 
 downloadTranslation :: FilePath -> IO ExitCode
 downloadTranslation outputDir =
-  waitForProcess =<<
-  (runCommand $
-   wgetIndexFileCommand outputDir (translationUrl, "Translation-en"))
+  waitForProcess
+    =<< ( runCommand
+        $ wgetIndexFileCommand outputDir (translationUrl, "Translation-en")
+        )
 
 downloadMetadataFiles :: FilePath -> MetadataType -> Int -> IO [ProcessHandle]
 downloadMetadataFiles root mtype nWorkers =
-  sequence $
-    ( \i ->
-        runCommand
-          ( wgetCommand ++ " " ++ wgetMetadataFlags
-              ++ " -i " ++ (root </> metadataUrlFile mtype i)
-              ++ " -P " ++ root
-              ++ " && echo Done: worker " ++ show i
+  sequence
+    $   (\i -> runCommand
+          (  wgetCommand
+          ++ " "
+          ++ wgetMetadataFlags
+          ++ " -i "
+          ++ (root </> metadataUrlFile mtype i)
+          ++ " -P "
+          ++ root
+          ++ " && echo Done: worker "
+          ++ show i
           )
-    )
-      <$> [1 .. nWorkers]
+        )
+    <$> [1 .. nWorkers]
 
-writeWgetListFiles ::  FilePath -> MetadataType -> [Text] -> Int -> IO ()
+writeWgetListFiles :: FilePath -> MetadataType -> [Text] -> Int -> IO ()
 writeWgetListFiles outputDir mtype packages n = do
   pairs <- zip [1 ..] . fmap T.unlines <$> mapM shuffle (replicate n urls)
-  mapM_ (\(i, list) ->
-           writeFile (outputDir </> metadataUrlFile mtype i)
-           (T.unpack list)) pairs
-  where
-    urls = metadataUrl mtype <$> packages
+  mapM_
+    (\(i, list) ->
+      writeFile (outputDir </> metadataUrlFile mtype i) (T.unpack list)
+    )
+    pairs
+  where urls = metadataUrl mtype <$> packages
 
 shuffle :: [Text] -> IO [Text]
-shuffle xs =
-  fmap fst . sortBy (compare `on` snd) . zip xs
-    <$> replicateM n (randomRIO (0, n * n))
-  where
-    n = length xs
+shuffle xs = fmap fst . sortBy (compare `on` snd) . zip xs <$> replicateM
+  n
+  (randomRIO (0, n * n))
+  where n = length xs
 
 metadataUrl :: MetadataType -> Text -> Text
 metadataUrl mtype pkgName =
- "https://metadata.ftp-master.debian.org/changelogs/main/" <>
-  (if T.isPrefixOf "lib" pkgName
-     then T.take 4 pkgName else T.take 1 pkgName) <>
-  "/" <> pkgName <> "/" <> toFilename mtype
-  where
-    toFilename MTChangelog = "stable_changelog"
-    toFilename MTCopyright = "stable_copyright"
+  "https://metadata.ftp-master.debian.org/changelogs/main/"
+    <> (if T.isPrefixOf "lib" pkgName
+         then T.take 4 pkgName
+         else T.take 1 pkgName
+       )
+    <> "/"
+    <> pkgName
+    <> "/"
+    <> toFilename mtype
+ where
+  toFilename MTChangelog = "stable_changelog"
+  toFilename MTCopyright = "stable_copyright"

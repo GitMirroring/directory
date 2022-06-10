@@ -23,12 +23,12 @@ License along with fsd.  If not, see <https://www.gnu.org/licenses/>.
 
 module FSD.Types where
 
-import Data.Maybe
-import Data.Time
-import Data.Text (Text)
-import qualified Data.Text as T
-import Database.SQLite.Simple
-import Database.SQLite.Simple.FromField
+import           Data.Maybe
+import           Data.Text                      ( Text )
+import qualified Data.Text                     as T
+import           Data.Time
+import           Database.SQLite.Simple
+import           Database.SQLite.Simple.FromField
 
 {- Source
 - obtained from dist/Sources.gz
@@ -36,8 +36,12 @@ import Database.SQLite.Simple.FromField
 - there's also Uploaders field in Source, but it is not as good as the changelog which is more precise on the version
 -}
 data Source = Source
-  {sPackage :: Text, sVersion :: Text, sFile :: Text, sHomepage :: Maybe Text}
-  deriving (Show)
+  { sPackage  :: Text
+  , sVersion  :: Text
+  , sFile     :: Text
+  , sHomepage :: Maybe Text
+  }
+  deriving Show
 
 instance ToRow Source where
   toRow (Source a b c d) = toRow (a, b, c, d)
@@ -57,12 +61,12 @@ instance FromRow Source where
 -}
 
 data Package = Package
-  { pPackage :: Text,
-    pVersion :: Text,
-    pHomepage :: Maybe Text,
-    pTags :: Tags
+  { pPackage  :: Text
+  , pVersion  :: Text
+  , pHomepage :: Maybe Text
+  , pTags     :: Tags
   }
-  deriving (Show)
+  deriving Show
 
 newtype Tags = Tags {unTags :: [Text]} deriving (Show, Eq)
 
@@ -83,11 +87,11 @@ instance FromField Tags where
   - comes from Description-en.syn and .full (formatted text with syn)
 -}
 data Translation = Translation
-  { tPackage :: Text,
-    tShortDesc :: Text,
-    tFullDesc :: Text
+  { tPackage   :: Text
+  , tShortDesc :: Text
+  , tFullDesc  :: Text
   }
-  deriving (Show)
+  deriving Show
 
 instance ToRow Translation where
   toRow (Translation a b c) = toRow (a, b, c)
@@ -103,12 +107,12 @@ instance FromRow Translation where
 - timeStamp for {{Project license|License verified date
 -}
 data FSDChangeLogEntry = FSDChangeLogEntry
-  { clPackage :: Text,
-    clVersion :: Text,
-    clAuthor :: Text,
-    clTimestamp :: UTCTime
+  { clPackage   :: Text
+  , clVersion   :: Text
+  , clAuthor    :: Text
+  , clTimestamp :: UTCTime
   }
-  deriving (Show)
+  deriving Show
 
 instance ToRow FSDChangeLogEntry where
   toRow (FSDChangeLogEntry a b c d) = toRow (a, b, c, d)
@@ -134,10 +138,10 @@ instance FromRow FSDChangeLogEntry where
 -}
 
 data Contact = Contact
-  { coName :: Maybe Text,
-    coEmail :: Text
+  { coName  :: Maybe Text
+  , coEmail :: Text
   }
-  deriving (Show)
+  deriving Show
 
 serializeContacts :: [Contact] -> Text
 serializeContacts = T.intercalate ";" . fmap serializeContact
@@ -147,37 +151,30 @@ serializeContact (Contact name email) =
   T.concat [(fromMaybe "" name), ",", email]
 
 deserializeContacts :: Text -> [Contact]
-deserializeContacts contacts =
-  if T.null contacts
+deserializeContacts contacts = if T.null contacts
   then []
   else catMaybes $ deserializeContact <$> T.splitOn ";" contacts
 
 deserializeContact :: Text -> Maybe Contact
-deserializeContact raw =
-  case T.splitOn "," raw of
-    [_, ""] -> Nothing
-    [name, email] ->
-      Just $ Contact (if T.null name then Nothing else Just name) email
-    otherwise -> Nothing
+deserializeContact raw = case T.splitOn "," raw of
+  [_, ""] -> Nothing
+  [name, email] ->
+    Just $ Contact (if T.null name then Nothing else Just name) email
+  otherwise -> Nothing
 
 data Upstream = Upstream
-  { uPackage :: Text,
-    uName :: Maybe Text,
-    uContacts :: [Contact],
-    uSources :: SourceUrls
+  { uPackage  :: Text
+  , uName     :: Maybe Text
+  , uContacts :: [Contact]
+  , uSources  :: SourceUrls
   }
-  deriving (Show)
+  deriving Show
 
 newtype SourceUrls = SourceUrls {unSources :: [Text]} deriving (Eq, Show)
 
 instance ToRow Upstream where
-  toRow (Upstream a b contacts sources) =
-    toRow
-      ( a,
-        b,
-        serializeContacts contacts,
-        T.intercalate "\n" $ unSources sources
-      )
+  toRow (Upstream a b contacts sources) = toRow
+    (a, b, serializeContacts contacts, T.intercalate "\n" $ unSources sources)
 
 instance FromRow Upstream where
   fromRow = Upstream <$> field <*> field <*> field <*> field
@@ -199,11 +196,11 @@ instance FromField [Contact] where
   - comes from Files.License.full and Header.License.full (formatted text with syn), or in case of missing fulls, License.full (formatted text with syn) for matching syn
 -}
 data LicenseInfo = LicenseInfo
-  { lCopyright :: Maybe Text,
-    lLicense :: Text,
-    lNote :: Maybe Text
+  { lCopyright :: Maybe Text
+  , lLicense   :: Text
+  , lNote      :: Maybe Text
   }
-  deriving (Show)
+  deriving Show
 
 instance FromRow LicenseInfo where
   fromRow = LicenseInfo <$> field <*> field <*> field
@@ -213,28 +210,29 @@ instance FromRow LicenseInfo where
 - nonformatted files are ignored
 -}
 data Copyright = Copyright
-  { crPackage :: Text,
-    crLicenses :: [LicenseInfo]
+  { crPackage  :: Text
+  , crLicenses :: [LicenseInfo]
   }
-  deriving (Show)
+  deriving Show
 
 data PackageInfo = PackageInfo
-  { piPackage :: Text,
-    piVersion :: Text,
-    piTimestamp :: UTCTime, -- time the PackageInfo is created
-    piFile :: Text,
-    piHomepage :: Maybe Text,
-    piTags :: [Text],
-    piShortDesc :: Text,
-    piFullDesc :: Text,
-    piUpstreamName :: Maybe Text,
-    piContacts :: [Contact],
-    piSources :: [Text],
-    piLicenses :: [LicenseInfo],
-    piCLAuthor :: Text,
-    piCLTimestamp :: UTCTime
+  { piPackage      :: Text
+  , piVersion      :: Text
+  , piTimestamp    :: UTCTime
+  , -- time the PackageInfo is created
+    piFile         :: Text
+  , piHomepage     :: Maybe Text
+  , piTags         :: [Text]
+  , piShortDesc    :: Text
+  , piFullDesc     :: Text
+  , piUpstreamName :: Maybe Text
+  , piContacts     :: [Contact]
+  , piSources      :: [Text]
+  , piLicenses     :: [LicenseInfo]
+  , piCLAuthor     :: Text
+  , piCLTimestamp  :: UTCTime
   }
-  deriving (Show)
+  deriving Show
 
 {- TODO
 - [X] refactor Copyright into CRHeader (with a chPackage) and CRLicense (with a crPackage)
