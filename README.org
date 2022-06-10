@@ -1,4 +1,4 @@
-#+title FSD import utility
+#+title: FSD import utility
 
 =fsd= is a command line utility to download, import and export debian
 packages for importing into the [[https://directory.fsf.org][Free Software Directory]].  It is a
@@ -100,3 +100,8 @@ Available commands:
   export                   Export packages to .wiki files.
   list                     List imported packages
 #+end_example
+
+* Contact and copyright
+- For any issues email <mailto:id@ypei.org>.
+- Copyright (C) 2022 Yuchen Pei.
+- Licensed under AGPLv3+.
