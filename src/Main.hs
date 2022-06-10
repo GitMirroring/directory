@@ -44,6 +44,7 @@ import           FSD.Translation
 import           FSD.Types
 import           FSD.Wiki
 import           Options.Applicative
+import           System.Directory
 import           System.FilePath
 import           System.IO
 import           System.Process          hiding ( runCommand )
@@ -64,22 +65,31 @@ runCommand :: Options -> Command -> IO ()
 runCommand opts cmd = withFsDb (database opts) $ \db -> case cmd of
   Init       -> initConn db
   Get target -> do
+    createDirectoryIfMissing True (distDir opts)
     when (target == TAll || target == TSources)
-      $  downloadSources (distDir opts)
-      >> return ()
+      . void
+      . downloadSources
+      $ (distDir opts)
     when (target == TAll || target == TPackages)
-      $  downloadPackages (distDir opts)
-      >> return ()
+      . void
+      . downloadPackages
+      $ (distDir opts)
     when (target == TAll || target == TTranslation)
-      $  downloadTranslation (distDir opts)
-      >> return ()
-    when (target == TAll || target == TChangelog)
-      $  getMetadataFiles db (distDir opts) (nWorkers opts) MTChangelog
-      >> return ()
-    when (target == TAll || target == TCopyright)
-      $  getMetadataFiles db (distDir opts) (nWorkers opts) MTCopyright
-      >> return ()
+      . void
+      . downloadTranslation
+      $ (distDir opts)
+    when (target == TAll || target == TChangelog) . void $ getMetadataFiles
+      db
+      (distDir opts)
+      (nWorkers opts)
+      MTChangelog
+    when (target == TAll || target == TCopyright) . void $ getMetadataFiles
+      db
+      (distDir opts)
+      (nWorkers opts)
+      MTCopyright
   Import target -> do
+    createDirectoryIfMissing True (distDir opts)
     when (target == TAll || target == TSources)
       $   readControl
       <$> (readFile $ (distDir opts) </> "Sources")
