@@ -245,12 +245,12 @@ targetParser = argument target (metavar "TARGET")
 pkgNameParser :: Parser String
 pkgNameParser = strArgument (metavar "PKGNAME")
 
-getMetadataFiles
-  :: FsDb -> FilePath -> Int -> MetadataType -> IO [ProcessHandle]
+getMetadataFiles :: FsDb -> FilePath -> Int -> MetadataType -> IO ()
 getMetadataFiles db root n mtype = do
   names <- getDbPkgNames db
-  writeWgetListFiles root mtype names n
-  downloadMetadataFiles root mtype n
+  unless (null names) $ do
+    writeWgetListFiles root mtype names n
+    void $ downloadMetadataFiles root mtype n
 
 insertSources :: FsDb -> Control -> IO ()
 insertSources db control = do
