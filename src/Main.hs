@@ -17,7 +17,6 @@ You should have received a copy of the GNU Affero General Public
 License along with fsd.  If not, see <https://www.gnu.org/licenses/>.
 
 -}
-
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TypeOperators #-}
 
@@ -25,6 +24,7 @@ module Main where
 
 import           Control.Exception
 import           Control.Monad
+import           Control.Monad.Extra            ( whenM )
 import           Control.Monad.Logger
 import           Data.List.Extra
 import           Data.Maybe
@@ -48,6 +48,7 @@ import           Options.Applicative
 import           System.Directory
 import           System.FilePath
 import           System.IO
+import           System.Posix.Files             ( fileExist )
 import           System.Process          hiding ( runCommand )
 import           Text.Show.Pretty        hiding ( List )
 
@@ -116,8 +117,9 @@ runCommand opts cmd = withFsDb (database opts) $ \db -> case cmd of
           $ exportWiki db (exportDir opts) (fromJust allTypes)
       )
       names
-  List      -> T.unpack . T.unlines <$> getDbPkgNames db >>= putStr
-  otherwise -> error "Unimplemented"
+  List  -> T.unpack . T.unlines <$> getDbPkgNames db >>= putStr
+  Clean -> clean (database opts) (distDir opts) (exportDir opts)
+  _     -> error "Unimplemented"
 
 {- USAGE
 fsd init
@@ -152,7 +154,7 @@ data Target
   | TTranslation
   | TChangelog
   | TCopyright
-  deriving Eq
+  deriving (Eq)
 
 progParser :: Parser (Options, Command)
 progParser = (,) <$> optParser <*> cmdParser
@@ -185,7 +187,7 @@ optParser =
           <> showDefault
           <> help
                "Number of wget workers for downloading changelog \
-                        \and copyright files."
+            \and copyright files."
           )
     <*> strOption
           (  long "export-dir"
@@ -216,6 +218,13 @@ cmdParser =
          $ progDesc "Export packages to .wiki files."
          )
     <> command "list" (info (pure List) $ progDesc "List imported packages")
+    <> command
+         "clean"
+         ( info (pure Clean)
+         $ progDesc
+             "Remove all generated files, including database\
+              \, distDir and exported files"
+         )
 
 target :: ReadM Target
 target = eitherReader $ \s -> case s of
@@ -228,7 +237,7 @@ target = eitherReader $ \s -> case s of
   otherwise ->
     Left
       "TARGET can be all, sources, packages, \
-                    \translation, changelog or copyright"
+      \translation, changelog or copyright"
 
 targetParser :: Parser Target
 targetParser = argument target (metavar "TARGET")
@@ -354,6 +363,11 @@ exportWikiAll db dir = do
     ("Exporting up to " <> T.pack (show $ length allTypes) <> " entries...")
   mapM_ (exportWiki db dir) allTypes
 
+clean :: FilePath -> FilePath -> FilePath -> IO ()
+clean database distDir exportDir =
+  whenM (fileExist database) (removeFile database)
+    >> whenM (doesDirectoryExist distDir)   (removeDirectoryRecursive distDir)
+    >> whenM (doesDirectoryExist exportDir) (removeDirectoryRecursive exportDir)
 
 -- tests
 

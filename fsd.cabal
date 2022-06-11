@@ -51,6 +51,6 @@ executable fsd
     build-depends:
       base, optparse-applicative, extra, text, debian, sqlite-simple, syb, time,
       containers, regex-tdfa, pretty-show, process, random, filepath, directory,
-      monad-logger
+      monad-logger, unix
     hs-source-dirs:   src
     default-language: Haskell2010      
