@@ -25,6 +25,7 @@ module Main where
 
 import           Control.Exception
 import           Control.Monad
+import           Control.Monad.Logger
 import           Data.List.Extra
 import           Data.Maybe
 import           Data.Text                      ( Text )
@@ -245,32 +246,32 @@ getMetadataFiles db root n mtype = do
 insertSources :: FsDb -> Control -> IO ()
 insertSources db control = do
   let sources = getSources control
-  putStr $ "Importing " ++ show (length sources) ++ " sources..."
-  hFlush stdout
+  runStdoutLoggingT $ logInfoN
+    ("Importing " <> T.pack (show $ length sources) <> " sources...")
   mapM_ (insertSource db) sources
-  putStrLn "Done."
+  runStdoutLoggingT $ logInfoN "Done."
 
 insertPackages :: FsDb -> Control -> IO ()
 insertPackages db control = do
   let packages = getPackages control
-  putStr $ "Importing " ++ show (length packages) ++ " packages..."
-  hFlush stdout
+  runStdoutLoggingT $ logInfoN
+    ("Importing " <> T.pack (show $ length packages) <> " packages...")
   mapM_ (insertPackage db) packages
-  putStrLn "Done."
+  runStdoutLoggingT $ logInfoN "Done."
 
 insertTranslations :: FsDb -> Control -> IO ()
 insertTranslations db control = do
   let translations = getTranslations control
-  putStr $ "Importing " ++ show (length translations) ++ " translations..."
-  hFlush stdout
+  runStdoutLoggingT $ logInfoN
+    ("Importing " <> T.pack (show $ length translations) <> " translations...")
   mapM_ (insertTranslation db) translations
-  putStrLn "Done."
+  runStdoutLoggingT $ logInfoN "Done."
 
 insertChangeLogEntries :: FsDb -> FilePath -> IO ()
 insertChangeLogEntries db root = do
   paths <- getChangeLogPaths root
-  putStr $ "Importing " ++ show (length paths) ++ " changelogs..."
-  hFlush stdout
+  runStdoutLoggingT $ logInfoN
+    ("Importing " <> T.pack (show $ length paths) <> " changelogs...")
   mapM_
     (\path -> do
       change' <- (readChangeLog <$> readFile path)
@@ -292,18 +293,16 @@ insertChangeLogEntry db entry =
 insertCopyUps :: FsDb -> FilePath -> IO ()
 insertCopyUps db root = do
   pairs <- getCopyrightPathsAndNames root
-  putStr $ "Importing " ++ show (length pairs) ++ " copyright files..."
-  hFlush stdout
+  runStdoutLoggingT $ logInfoN
+    ("Importing " <> T.pack (show $ length pairs) <> " copyright files...")
   mapM_
     (\(name, path) -> catch
       (readControl <$> readFile path >>= insertCopyUp db name)
-      (\e -> hPutStr
-        stderr
+      (\e -> runStdoutLoggingT $ logWarnN
         (  "Warning: error while processing "
-        ++ path
-        ++ ": "
-        ++ show (e :: SomeException)
-        ++ "\n"
+        <> T.pack path
+        <> ": "
+        <> (T.pack $ show (e :: SomeException))
         )
       )
     )
@@ -345,14 +344,14 @@ exportWiki db dir (source :. package :. trans :. change :. upstream) = do
       fmap formatWikiEntry
         <$> makePackageInfo source package trans change upstream copyright'
   when (isJust wiki) $ writeFile
-    (dir ++ "/" ++ (T.unpack $ sPackage source) ++ ".wiki")
+    (dir </> T.unpack (sPackage source) <.> "wiki")
     (T.unpack $ fromJust wiki)
 
 exportWikiAll :: FsDb -> FilePath -> IO ()
 exportWikiAll db dir = do
   allTypes <- getDbAll db
-  putStr $ "Exporting up to " ++ show (length allTypes) ++ " entries..."
-  hFlush stdout
+  runStdoutLoggingT $ logInfoN
+    ("Exporting up to " <> T.pack (show $ length allTypes) <> " entries...")
   mapM_ (exportWiki db dir) allTypes
 
 
