@@ -258,7 +258,6 @@ insertSources db control = do
   runStdoutLoggingT $ logInfoN
     ("Importing " <> T.pack (show $ length sources) <> " sources...")
   mapM_ (insertSource db) sources
-  runStdoutLoggingT $ logInfoN "Done."
 
 insertPackages :: FsDb -> Control -> IO ()
 insertPackages db control = do
@@ -266,7 +265,6 @@ insertPackages db control = do
   runStdoutLoggingT $ logInfoN
     ("Importing " <> T.pack (show $ length packages) <> " packages...")
   mapM_ (insertPackage db) packages
-  runStdoutLoggingT $ logInfoN "Done."
 
 insertTranslations :: FsDb -> Control -> IO ()
 insertTranslations db control = do
@@ -274,7 +272,6 @@ insertTranslations db control = do
   runStdoutLoggingT $ logInfoN
     ("Importing " <> T.pack (show $ length translations) <> " translations...")
   mapM_ (insertTranslation db) translations
-  runStdoutLoggingT $ logInfoN "Done."
 
 insertChangeLogEntries :: FsDb -> FilePath -> IO ()
 insertChangeLogEntries db root = do
